@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">HELIOS</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#1c2850"/>
+      <stop offset="1" stop-color="#07090f"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5d98a"/>
+      <stop offset="1" stop-color="#b77b28"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="174" fill="none" stroke="#6575b9" stroke-opacity=".35" stroke-width="5"/>
+  <circle cx="256" cy="256" r="144" fill="none" stroke="url(#gold)" stroke-opacity=".7" stroke-width="8"/>
+  <path d="M174 151v210h42v-86h80v86h42V151h-42v83h-80v-83z" fill="url(#gold)"/>
+  <path d="M256 64l13 44 44 13-44 13-13 44-13-44-44-13 44-13z" fill="#f5d98a"/>
+</svg>
