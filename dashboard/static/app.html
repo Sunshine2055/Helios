@@ -219,6 +219,41 @@
       #inp { min-width:0; padding:10px; font-size:13px; }
       .btn { padding:10px 9px; font-size:10px; letter-spacing:.8px; }
     }
+  
+  /* Mobile screen-share perimeter glow: visual indicator only, no capture logic. */
+  @property --helios-edge-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+  @keyframes helios-edge-rotate {
+    to { --helios-edge-angle: 360deg; }
+  }
+  @media (max-width: 768px) {
+    body.screen-sharing-glow::after {
+      content: "";
+      position: fixed;
+      z-index: 99999;
+      inset: max(4px, env(safe-area-inset-top)) 4px max(4px, env(safe-area-inset-bottom));
+      border: 2px solid transparent;
+      border-radius: 17px;
+      padding: 1px;
+      pointer-events: none;
+      background:
+        linear-gradient(transparent, transparent) padding-box,
+        conic-gradient(
+          from var(--helios-edge-angle),
+          #35eaff 0deg,
+          #8b72ff 105deg,
+          #35eaff 190deg,
+          transparent 245deg,
+          #35eaff 360deg
+        ) border-box;
+      box-shadow: 0 0 12px #35eaff66, inset 0 0 8px #8b72ff22;
+      animation: helios-edge-rotate 2.6s linear infinite;
+    }
+  }
+
   </style>
   <meta name="theme-color" content="#07090f">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -752,6 +787,7 @@
           if (_screenShareWs !== ws) { ws.close(); return; }
           screenBtn.disabled = false;
           screenBtn.classList.add('sharing');
+          document.body.classList.add('screen-sharing-glow');
           screenBtn.title = 'Stop screen share (Space + S)';
           screenPreview.hidden = false;
           sys('Screen sharing is live. Ask HELIOS about the shared screen.');
@@ -820,6 +856,7 @@
       screenPreview.hidden = true;
       if (ws && ws.readyState < WebSocket.CLOSING) ws.close();
       screenBtn.classList.remove('sharing');
+      document.body.classList.remove('screen-sharing-glow');
       screenBtn.title = 'Share screen (Space + S)';
       if (notify) {
         sys('Screen sharing stopped.');
