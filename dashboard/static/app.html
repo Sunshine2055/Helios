@@ -220,6 +220,11 @@
       .btn { padding:10px 9px; font-size:10px; letter-spacing:.8px; }
     }
   </style>
+  <meta name="theme-color" content="#07090f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="HELIOS">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/helios.svg" type="image/svg+xml">
 </head>
 <body>
   <div id="toast"></div>
@@ -963,6 +968,19 @@
         if (w.readyState < 2) w.close();
       }
       _micIdle();
+    }
+  </script>
+
+  <script>
+    // HELIOS PWA: cache only the public offline fallback. The authenticated
+    // dashboard, API responses, pairing URLs, uploads and WebSocket traffic
+    // always remain network-only and are never written to Cache Storage.
+    if ("serviceWorker" in navigator &&
+        (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js", { scope: "/" })
+          .catch((error) => console.warn("[HELIOS PWA] Service worker unavailable:", error));
+      });
     }
   </script>
 </body>
