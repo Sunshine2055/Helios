@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090f">
+  <title>HELIOS — Offline</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 24px;
+      display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 35%, #18203c, #07090f 65%);
+      color: #e5eaf5; text-align: center;
+    }
+    main { width: min(100%, 420px); }
+    .mark {
+      width: 76px; height: 76px; margin: 0 auto 22px;
+      filter: drop-shadow(0 0 22px #6366f188);
+    }
+    h1 { margin: 0 0 10px; letter-spacing: .22em; font-size: 1.35rem; }
+    p { color: #aab4c7; line-height: 1.65; }
+    button {
+      margin-top: 18px; padding: 12px 20px; border: 1px solid #6366f1;
+      border-radius: 10px; background: #252a55; color: white;
+      font: inherit; font-weight: 650;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="mark" src="/icons/helios.svg" alt="HELIOS">
+    <h1>HELIOS</h1>
+    <p>You are offline or cannot reach your HELIOS computer.</p>
+    <p>Reconnect to the same network or restore your secure remote connection, then try again.</p>
+    <button type="button" onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>
