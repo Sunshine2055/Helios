@@ -29,7 +29,7 @@ In Android Studio, allow Gradle sync, select a device, then run the app. To buil
 npm run android:build:debug
 ```
 
-The generated APK is normally under:
+The generated Android project is tracked under `android-app/android/`; do not delete it after generation. The generated APK is normally under:
 
 `android-app/android/app/build/outputs/apk/debug/app-debug.apk`
 
