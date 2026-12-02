@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090f">
+  <meta name="color-scheme" content="dark">
+  <title>HELIOS Mobile</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; background: #07090f; color: #e6ebf5; }
+    body { min-height: 100dvh; padding: max(22px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom)); }
+    main { width: min(100%, 520px); margin: 8vh auto 0; }
+    .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+    .brand img { width: 58px; height: 58px; }
+    h1 { margin: 0; font-size: 1.45rem; letter-spacing: .2em; }
+    .sub { margin-top: 5px; color: #94a3b8; font-size: .9rem; }
+    .panel { padding: 22px; border: 1px solid #27324b; border-radius: 18px; background: #101625; box-shadow: 0 18px 60px #0008; }
+    label { display: block; margin: 0 0 9px; font-size: .9rem; color: #cbd5e1; }
+    input { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #35415e; border-radius: 10px; outline: none; background: #080e1b; color: white; font: inherit; }
+    input:focus { border-color: #7c83ff; box-shadow: 0 0 0 3px #6366f133; }
+    button { width: 100%; min-height: 50px; margin-top: 14px; border: 1px solid #737bff; border-radius: 10px; background: linear-gradient(135deg,#4549a6,#282c69); color: white; font: inherit; font-weight: 700; }
+    button:active { transform: scale(.99); }
+    .hint, #status { color: #9aa8be; font-size: .82rem; line-height: 1.55; }
+    #status { min-height: 1.5em; margin-top: 12px; color: #f5bd73; }
+    .privacy { margin-top: 18px; color: #75839b; font-size: .78rem; line-height: 1.5; }
+    #dashboard { display: none; position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #07090f; }
+    body.connected { padding: 0; }
+    body.connected main { display: none; }
+    body.connected #dashboard { display: block; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <img src="/helios-mark.svg" alt="HELIOS">
+      <div><h1>HELIOS</h1><div class="sub">Mobile Assistant</div></div>
+    </div>
+    <section class="panel">
+      <label for="server">Your HELIOS dashboard address</label>
+      <input id="server" type="url" inputmode="url" autocomplete="url"
+             placeholder="https://your-helios-address" spellcheck="false">
+      <button id="connect" type="button">CONNECT TO HELIOS</button>
+      <div id="status" role="status" aria-live="polite"></div>
+      <p class="hint">Enter the HTTPS address shown by your HELIOS dashboard or secure remote connection. For a trusted home LAN only, a private HTTP address may also be used.</p>
+      <p class="privacy">Only the server address is saved on this phone. Your HELIOS login and pairing credentials are not read or stored by this launcher.</p>
+    </section>
+  </main>
+  <iframe id="dashboard" title="HELIOS dashboard"
+          allow="camera; microphone; display-capture; fullscreen; autoplay"
+          referrerpolicy="no-referrer"></iframe>
+  <script>
+    (() => {
+      const input = document.getElementById('server');
+      const status = document.getElementById('status');
+      const frame = document.getElementById('dashboard');
+      const saved = localStorage.getItem('helios.serverUrl') || '';
+      input.value = saved;
+
+      function normalize(raw) {
+        const value = raw.trim().replace(/\/$/, '');
+        const url = new URL(value);
+        const privateHttp = url.protocol === 'http:' &&
+          (/^(localhost|127(?:\.\d{1,3}){3}|10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})$/.test(url.hostname));
+        if (url.protocol !== 'https:' && !privateHttp) {
+          throw new Error('Use HTTPS, or HTTP only for a private LAN address.');
+        }
+        if (url.username || url.password || url.search || url.hash) {
+          throw new Error('Enter only the base dashboard address, without credentials or query parameters.');
+        }
+        return url.origin + url.pathname.replace(/\/$/, '');
+      }
+
+      function connect() {
+        try {
+          const address = normalize(input.value);
+          localStorage.setItem('helios.serverUrl', address);
+          status.textContent = 'Connecting securely…';
+          frame.src = address + '/';
+          document.body.classList.add('connected');
+        } catch (error) {
+          status.textContent = error.message || 'Please check the dashboard address.';
+        }
+      }
+
+      document.getElementById('connect').addEventListener('click', connect);
+      input.addEventListener('keydown', event => {
+        if (event.key === 'Enter') connect();
+      });
+      frame.addEventListener('error', () => {
+        status.textContent = 'Could not load HELIOS. Check the address and server connection.';
+      });
+
+      // The HELIOS dashboard can ask the native shell to show its connection
+      // screen again without exposing the dashboard's login token to this page.
+      window.addEventListener('message', event => {
+        if (event.data?.type === 'helios-disconnect') {
+          frame.src = 'about:blank';
+          document.body.classList.remove('connected');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
