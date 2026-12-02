@@ -1012,7 +1012,7 @@
     // HELIOS PWA: cache only the public offline fallback. The authenticated
     // dashboard, API responses, pairing URLs, uploads and WebSocket traffic
     // always remain network-only and are never written to Cache Storage.
-    if ("serviceWorker" in navigator &&
+    if ("serviceWorker" in navigator && window.top === window.self &&
         (location.protocol === "https:" || location.hostname === "localhost")) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("/service-worker.js", { scope: "/" })
