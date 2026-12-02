@@ -823,6 +823,56 @@ class DashboardServer:
             """The client address a throttle counts against."""
             return (getattr(getattr(req, "client", None), "host", "") or "unknown")
 
+        # Public PWA shell resources. Do not cache the authenticated dashboard,
+        # API responses, pairing URLs, uploads or device credentials.
+        @app.get("/manifest.webmanifest")
+        async def pwa_manifest():
+            path = STATIC_DIR / "manifest.webmanifest"
+            if not path.is_file():
+                return JSONResponse({"error": "PWA manifest unavailable"}, status_code=404)
+            return FileResponse(
+                str(path),
+                media_type="application/manifest+json",
+                headers={"Cache-Control": "no-cache"},
+            )
+
+        @app.get("/service-worker.js")
+        async def pwa_service_worker():
+            path = STATIC_DIR / "service-worker.js"
+            if not path.is_file():
+                return JSONResponse({"error": "PWA service worker unavailable"}, status_code=404)
+            return FileResponse(
+                str(path),
+                media_type="application/javascript",
+                headers={
+                    "Cache-Control": "no-cache",
+                    "Service-Worker-Allowed": "/",
+                    "X-Content-Type-Options": "nosniff",
+                },
+            )
+
+        @app.get("/offline.html", response_class=HTMLResponse)
+        async def pwa_offline_page():
+            path = STATIC_DIR / "offline.html"
+            if not path.is_file():
+                return HTMLResponse("HELIOS is offline. Reconnect to your HELIOS server.", status_code=503)
+            return FileResponse(
+                str(path),
+                media_type="text/html",
+                headers={"Cache-Control": "no-cache"},
+            )
+
+        @app.get("/icons/helios.svg")
+        async def pwa_icon():
+            path = STATIC_DIR / "icons" / "helios.svg"
+            if not path.is_file():
+                return JSONResponse({"error": "HELIOS icon unavailable"}, status_code=404)
+            return FileResponse(
+                str(path),
+                media_type="image/svg+xml",
+                headers={"Cache-Control": "public, max-age=86400"},
+            )
+
         @app.get("/login", response_class=HTMLResponse)
         async def login_page():
             return HTMLResponse(self._login_html)
