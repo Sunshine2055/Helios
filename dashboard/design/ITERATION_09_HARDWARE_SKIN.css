@@ -1,0 +1,193 @@
+/* HELIOS Dashboard — Iteration 09 hardware skin
+ * Additive stylesheet for the existing dashboard DOM.
+ * Load AFTER the current app.html styles. Does not change IDs, handlers, routes or state.
+ * Full nav/settings rails are specified below as a later additive shell task; this file
+ * skins only elements verified in dashboard/static/app.html on feature/dashboard-design-v08.
+ */
+
+:root {
+  --hx-bg: #080d16;
+  --hx-deck: #111b29;
+  --hx-face: #1b2b3e;
+  --hx-side: #091321;
+  --hx-edge: #52677d;
+  --hx-cyan: #38cfff;
+  --hx-ready: #42d69a;
+  --hx-alert: #f2b84b;
+  --hx-danger: #f06470;
+  --hx-text: #e5edf6;
+  --hx-muted: #8b9bae;
+}
+
+/* Console frame and header */
+html, body { background: var(--hx-bg); color: var(--hx-text); }
+body > header {
+  min-height: 58px;
+  padding: 9px 14px;
+  gap: 12px;
+  background: linear-gradient(180deg, #172436, #0c1420 92%);
+  border-bottom: 1px solid #31465d;
+  box-shadow: 0 3px 12px rgba(0,0,0,.48), inset 0 1px rgba(255,255,255,.06);
+}
+.logo { letter-spacing: .22em; color: var(--hx-text); }
+.logo em { color: var(--hx-cyan); }
+.pill, .url {
+  border-radius: 4px;
+  background: #0a1421;
+  border: 1px solid #3b5066;
+  color: var(--hx-muted);
+}
+.pill.on { color: var(--hx-ready); border-color: #286c5b; background: #0c241f; }
+.enc-badge { border-radius: 3px; }
+
+/* Hardware button: face, vertical sidewall, contact shadow and mechanical travel */
+.hw-btn,
+.notif-toggle,
+#mic-btn, #screen-btn,
+.btn, .btn-attach, .lisa-key,
+#screen-preview .screen-preview-head button {
+  --hx-btn-face: #1b2b3e;
+  --hx-btn-side: #091321;
+  position: relative;
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid var(--hx-edge);
+  border-bottom: 3px solid var(--hx-btn-side);
+  border-radius: 5px;
+  color: var(--hx-text);
+  background: linear-gradient(180deg, #2a4058 0%, var(--hx-btn-face) 76%);
+  box-shadow: 0 2px 0 var(--hx-btn-side), 0 5px 8px rgba(0,0,0,.48),
+              inset 0 1px 0 rgba(255,255,255,.16);
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-shadow: 0 1px 1px rgba(0,0,0,.45);
+  transform: translateY(0);
+  transition: transform 80ms ease, box-shadow 80ms ease,
+              border-color 120ms ease, filter 120ms ease;
+}
+.notif-toggle, #mic-btn, #screen-btn, .btn, .btn-attach, .lisa-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.hw-btn:hover,
+.notif-toggle:hover, #mic-btn:hover, #screen-btn:hover,
+.btn:hover, .btn-attach:hover, .lisa-key:hover {
+  filter: brightness(1.1);
+  border-color: #86a5c1;
+  opacity: 1;
+}
+.hw-btn:active,
+.notif-toggle:active, #mic-btn:active, #screen-btn:active,
+.btn:active, .btn-attach:active, .lisa-key:active,
+.notif-toggle[aria-pressed="true"], #mic-btn[aria-pressed="true"],
+#screen-btn[aria-pressed="true"] {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+  box-shadow: 0 1px 0 var(--hx-btn-side), 0 1px 3px rgba(0,0,0,.52),
+              inset 0 2px 4px rgba(0,0,0,.32);
+}
+.notif-toggle:focus-visible, #mic-btn:focus-visible, #screen-btn:focus-visible,
+.btn:focus-visible, .btn-attach:focus-visible, .lisa-key:focus-visible {
+  outline: 2px solid var(--hx-cyan);
+  outline-offset: 3px;
+}
+.btn-send { --hx-btn-face: #12415a; --hx-btn-side: #062334; border-color: #39bfe7; }
+.btn-wake.show { --hx-btn-face: #153d35; --hx-btn-side: #09241e; color: #b9f5df; border-color: #398b75; }
+#mic-btn.recording { --hx-btn-face: #51232c; --hx-btn-side: #2b1016; color: #ffdfe2; border-color: var(--hx-danger); animation: none; }
+#screen-btn.sharing { --hx-btn-face: #51232c; --hx-btn-side: #2b1016; color: #ffdfe2; border-color: var(--hx-danger); animation: none; }
+#mic-btn.unsupported, #screen-btn:disabled { filter: grayscale(.7); opacity: .45; }
+
+/* Lisa stage: treat it as a mounted instrument bay, not a floating card */
+#lisa-stage {
+  background: linear-gradient(180deg, #101c2b, #0a121e);
+  border-top: 1px solid #30465d;
+  border-bottom: 1px solid #30465d;
+  box-shadow: inset 0 1px rgba(255,255,255,.05), 0 4px 12px rgba(0,0,0,.34);
+}
+#lisa-state { color: var(--hx-cyan); letter-spacing: .12em; }
+#lisa-caption { color: var(--hx-text); }
+.lisa-key { min-height: 34px; padding: 0 10px; font-size: 10px; }
+#lisa-stage .lisa-ring { filter: drop-shadow(0 0 8px rgba(56,207,255,.2)); }
+
+/* Existing notification and share surfaces */
+#notification-center {
+  border: 1px solid #425970;
+  border-radius: 7px;
+  background: #0d1724;
+  box-shadow: 0 8px 0 rgba(3,8,14,.8), 0 18px 40px rgba(0,0,0,.62);
+}
+.notification-card { border-radius: 4px; background: #142235; }
+#screen-preview {
+  padding: 2px;
+  border-radius: 5px;
+  background: #31556d;
+  animation: none;
+  box-shadow: 0 5px 0 #07111c, 0 12px 24px rgba(0,0,0,.55);
+}
+.screen-preview-inner { border-radius: 3px; }
+.screen-preview-head button { min-height: 30px; }
+
+/* Composer: mounted rail; keep #inp, #file-inp and existing send handler intact */
+body > footer {
+  padding: 10px 12px 12px;
+  gap: 9px;
+  background: linear-gradient(180deg, #111d2b, #0a111c);
+  border-top: 1px solid #40556b;
+  box-shadow: 0 -4px 14px rgba(0,0,0,.42);
+}
+#inp {
+  min-height: 44px;
+  border-radius: 4px;
+  background: #080f19;
+  border: 1px solid #40556b;
+  color: var(--hx-text);
+}
+#inp:focus { border-color: var(--hx-cyan); box-shadow: 0 0 0 2px rgba(56,207,255,.12); }
+.msg-j, .msg-u, .msg-file { border-radius: 5px; }
+
+/* Compact responsive rules: keep core voice and message workflows reachable */
+@media (max-width: 720px) {
+  body > header { min-height: 50px; padding: 7px 9px; gap: 7px; }
+  .logo { font-size: 12px; letter-spacing: .16em; }
+  .url { display: none; }
+  .pill { font-size: 9px; padding: 4px 7px; }
+  #lisa-stage { min-height: 30vh; }
+  main#feed { padding: 10px 9px 7px; }
+  body > footer {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 44px 44px;
+    gap: 7px;
+    padding: 8px;
+  }
+  #inp { grid-column: 1 / -1; width: 100%; min-width: 0; }
+  .btn-attach { grid-column: 1; grid-row: 2; min-height: 44px; }
+  #mic-btn { grid-column: 2; grid-row: 2; width: 44px; min-height: 44px; padding: 0; }
+  #screen-btn { grid-column: 3; grid-row: 2; width: 44px; min-height: 44px; padding: 0; }
+  .btn-send { grid-column: 1; grid-row: 3; min-height: 44px; }
+  .btn-wake.show { grid-column: 2 / 4; grid-row: 3; min-height: 44px; }
+  .msg, .msg-file { max-width: 94%; }
+  #notification-center { top: 54px; right: 7px; width: calc(100vw - 14px); }
+}
+@media (max-width: 360px) {
+  #lisa-stage { min-height: 25vh; }
+  .enc-badge { display: none !important; }
+  .btn { letter-spacing: .04em; padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Iteration 09 findings from the inspected current DOM:
+ * Existing IDs preserved by this skin: #pill, #st, #enc, #notif-toggle,
+ * #notification-center, #integration-status, #notification-list, #screen-preview,
+ * #lisa-stage, #lisa-state, #lisa-caption, #lisa-show, #lisa-caption-toggle,
+ * #feed, #inp, #file-inp, #mic-btn, #screen-btn, #wake.
+ *
+ * Not present in the inspected DOM: primary navigation, settings drawer,
+ * dedicated activity rail, metrics block, and a distinct Stop control.
+ * Add those only in a later feature-flagged shell, after mapping their data/actions
+ * to existing server and event contracts. Do not fake these states in the UI.
+ */
