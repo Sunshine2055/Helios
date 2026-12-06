@@ -34,6 +34,7 @@ wheels/
 share/python-wheels/
 
 # Virtual environments
+.venv312/
 .venv/
 venv/
 env/
@@ -115,3 +116,6 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
+
+# Generated Android native project (created by Capacitor during builds)
+android-app/android/
