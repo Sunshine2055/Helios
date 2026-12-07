@@ -1,0 +1,48 @@
+/* HELIOS dashboard visual retrofit — Iteration 12
+   Add this stylesheet AFTER the existing app.html styles.
+   Visual-only overrides: preserve all existing IDs, DOM hooks, handlers and auth/crypto logic.
+*/
+:root {
+  --bg:#080c13; --surface:#111a26; --border:#34465b; --accent:#65d8e9;
+  --text:#e6edf5; --muted:#8b9aad; --green:#69d39b;
+  --steel-top:#344356; --steel-mid:#202d3d; --steel-low:#131d2a;
+  --steel-shadow:0 8px 0 #080d14,0 11px 18px #000b,inset 0 1px 0 #ffffff30,inset 0 -1px 0 #0009;
+}
+html,body{background:var(--bg);color:var(--text)}
+header,footer{background:linear-gradient(180deg,#121c29,#0b121c);border-color:#2a394b}
+.logo{letter-spacing:.28em}.logo em{color:var(--accent)}
+.pill,.url,.notif-toggle,.btn-attach,#mic-btn,#screen-btn,.btn{
+  border-radius:3px!important;border:1px solid #3b4d63!important;
+  background:linear-gradient(180deg,var(--steel-top),var(--steel-mid) 48%,var(--steel-low))!important;
+  color:#e1eaf4!important;box-shadow:var(--steel-shadow);
+  text-shadow:0 1px 1px #000;transition:transform .09s,box-shadow .09s,filter .12s;
+}
+.pill{box-shadow:inset 0 1px #ffffff16!important}
+.pill.on{border-color:#3b9778!important;color:#a4f0c6!important}
+.notif-toggle,.btn-attach,#mic-btn,#screen-btn,.btn{position:relative;min-height:40px}
+.notif-toggle:before,.btn-attach:before,#mic-btn:before,#screen-btn:before,.btn:before{
+  content:"";position:absolute;left:2px;right:2px;top:2px;height:1px;background:#ffffff30;pointer-events:none
+}
+.notif-toggle:hover,.btn-attach:hover,#mic-btn:hover,#screen-btn:hover,.btn:hover{filter:brightness(1.14);border-color:#70a4bc!important;opacity:1}
+.notif-toggle:active,.btn-attach:active,#mic-btn:active,#screen-btn:active,.btn:active{
+  transform:translateY(3px)!important;box-shadow:inset 0 3px 7px #000c,inset 0 1px #ffffff12!important
+}
+.btn-send{background:linear-gradient(180deg,#286276,#1a4052 48%,#102b3a)!important;border-color:#4d9eb2!important;color:#e9fcff!important}
+#mic-btn.recording,#screen-btn.sharing{background:linear-gradient(180deg,#713b42,#48252d 48%,#2c171e)!important;border-color:#b45d67!important;color:#ffd9dc!important}
+#inp{border-radius:3px!important;background:#0a111a;border:1px solid #3a4b60;color:var(--text)}
+#inp:focus{border-color:#65cfe0;box-shadow:0 0 0 2px #65cfe01b}
+.msg{border-radius:5px!important}
+.msg-j{background:#122536;border:1px solid #29485e;border-bottom-left-radius:2px!important}
+.msg-u{background:#17202c;border:1px solid #354357;border-bottom-right-radius:2px!important}
+.msg-file,.notification-card{border-radius:4px!important;background:#121c28;border-color:#34465b}
+#notification-center{border-radius:4px;background:#0e1722;border-color:#3a4d62;box-shadow:0 18px 36px #000c}
+#screen-preview{border-radius:4px;animation:none;box-shadow:0 14px 32px #000b}
+.screen-preview-inner{border-radius:2px}
+#toast{border-radius:3px}
+:focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px}
+@media(max-width:520px){
+  header{padding:9px 10px}
+  footer{padding:8px;gap:6px}
+  .btn,.btn-attach,#mic-btn,#screen-btn{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
